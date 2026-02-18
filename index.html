@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ファシリテーション当番ルーレット</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>ファシリテーション当番ルーレット</h1>
+
+    <div class="main-content">
+      <div class="roulette-section">
+        <div class="roulette-wrapper">
+          <div class="pointer"></div>
+          <canvas id="rouletteCanvas" width="400" height="400"></canvas>
+        </div>
+        <button id="spinBtn" class="spin-btn">回す！</button>
+        <div id="result" class="result hidden">
+          <span class="result-label">次のファシリテーターは...</span>
+          <span id="resultName" class="result-name"></span>
+        </div>
+      </div>
+
+      <div class="members-section">
+        <h2>チームメンバー</h2>
+        <div class="add-member">
+          <input type="text" id="memberInput" placeholder="名前を入力" maxlength="20">
+          <button id="addBtn" class="add-btn">追加</button>
+        </div>
+        <ul id="memberList" class="member-list"></ul>
+        <p id="emptyMessage" class="empty-message">メンバーを追加してください</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

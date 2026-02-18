@@ -1,0 +1,282 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  color: #e0e0e0;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+h1 {
+  text-align: center;
+  font-size: 1.8rem;
+  margin-bottom: 2rem;
+  color: #e94560;
+  text-shadow: 0 0 20px rgba(233, 69, 96, 0.3);
+}
+
+.main-content {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Roulette Section */
+.roulette-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.roulette-wrapper {
+  position: relative;
+  width: 400px;
+  height: 400px;
+}
+
+.pointer {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 16px solid transparent;
+  border-right: 16px solid transparent;
+  border-top: 36px solid #e94560;
+  z-index: 10;
+  filter: drop-shadow(0 2px 6px rgba(233, 69, 96, 0.6));
+}
+
+#rouletteCanvas {
+  border-radius: 50%;
+  box-shadow:
+    0 0 30px rgba(233, 69, 96, 0.2),
+    0 0 60px rgba(233, 69, 96, 0.1),
+    inset 0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+.spin-btn {
+  padding: 1rem 3rem;
+  font-size: 1.3rem;
+  font-weight: bold;
+  background: linear-gradient(135deg, #e94560, #c23152);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(233, 69, 96, 0.4);
+  letter-spacing: 0.1em;
+}
+
+.spin-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(233, 69, 96, 0.6);
+}
+
+.spin-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.spin-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Result */
+.result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.5rem 2rem;
+  background: rgba(233, 69, 96, 0.1);
+  border: 2px solid rgba(233, 69, 96, 0.3);
+  border-radius: 16px;
+  animation: fadeInUp 0.5s ease;
+}
+
+.result.hidden {
+  display: none;
+}
+
+.result-label {
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+.result-name {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #e94560;
+  text-shadow: 0 0 10px rgba(233, 69, 96, 0.4);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Members Section */
+.members-section {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 1.5rem;
+  min-width: 280px;
+  max-width: 320px;
+}
+
+.members-section h2 {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+  color: #ccc;
+}
+
+.add-member {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.add-member input {
+  flex: 1;
+  padding: 0.6rem 1rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  color: #e0e0e0;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.add-member input:focus {
+  border-color: #e94560;
+}
+
+.add-btn {
+  padding: 0.6rem 1.2rem;
+  background: rgba(233, 69, 96, 0.2);
+  border: 1px solid rgba(233, 69, 96, 0.4);
+  border-radius: 8px;
+  color: #e94560;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.add-btn:hover {
+  background: rgba(233, 69, 96, 0.3);
+}
+
+.member-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.member-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+.member-list li:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.member-list li .member-name {
+  font-size: 0.95rem;
+}
+
+.member-list li .delete-btn {
+  background: none;
+  border: none;
+  color: #666;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 0 0.3rem;
+  line-height: 1;
+  transition: color 0.2s;
+}
+
+.member-list li .delete-btn:hover {
+  color: #e94560;
+}
+
+.empty-message {
+  color: #666;
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 1rem 0;
+}
+
+.empty-message.hidden {
+  display: none;
+}
+
+/* Scrollbar */
+.member-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.member-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.member-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  .main-content {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .roulette-wrapper {
+    width: 300px;
+    height: 300px;
+  }
+
+  #rouletteCanvas {
+    width: 300px;
+    height: 300px;
+  }
+
+  .members-section {
+    width: 100%;
+    max-width: 400px;
+  }
+}
